@@ -1,4 +1,5 @@
 mode: predict
+weights_manifest: src/configs/weights.json
 artifact: outputs/domain_router_qwen_reserve
 input_path: data/test.csv
 output_path: answer.csv

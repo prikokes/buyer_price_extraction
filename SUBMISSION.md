@@ -1,38 +1,19 @@
-# Файлы для сдачи
+# Состав решения
 
-## Проверяющей системе
+Для сдачи предоставьте ссылку на публичный GitHub-репозиторий. Код находится в `src/`, общие точки входа — `train.py` и `inference.py`, зависимости — в `requirements.txt`. Запуск, эксперименты, проверка качества и пример ошибки описаны в `README.md`. `tests/` содержит автоматические проверки, `docs/` — разбор услуг и график обучения.
 
-Загрузить только `answer.csv`. Это финальные доменные предсказания: 3349 строк, скрытая macro-F1 **0.90115**. Копия исходно проверенного файла — `outputs/submissions/domain_experts.csv`.
+`answer.csv` — финальный ответ на 3349 диалогов: скрытая macro-F1 **0.90115**. Его можно отдельно загрузить в проверяющую систему.
 
-## Код и описание решения
+Обученные веса доступны в [Releases / weights-v1](https://github.com/prikokes/buyer_price_extraction/releases/tag/weights-v1). Четыре архива содержат только веса, конфигурации, пороги и токенизаторы. Исходные переписки и таблицы с примерами не публикуются.
 
-- `README.md`, `SUBMISSION.md`, `requirements.txt`.
-- `train.py`, `inference.py` — две общие точки входа.
-- `src/` целиком, включая Hydra-конфигурации; без `__pycache__` и `.pyc`.
-- `tests/`, `docs/` — проверки и анализ экспериментов.
-- `outputs/environment.json`, `data/clean/audit.json`.
-- `outputs/submissions/domain_experts_check.json`, `outputs/submissions/domain_experts_closed_score.json`.
-
-## Артефакты для запуска инференса
-
-Сохранить относительные пути:
-
-- `outputs/domain_router_qwen_reserve/`: `router.json`, `selection.json`, `config.yaml`, `data_audit.json`, `validation.csv`.
-- `outputs/domains/Goods/`, `outputs/domains/Realty/`, `outputs/domains/Transport/`: в каждом `best.pt`, `tokenizer/`, `selection.json`, `data_audit.json`, `history.json`, `validation.csv`.
-- `outputs/reserve/qwen3_2000/`: `adapter/`, `tokenizer/`, `config.yaml`, `selection.json`, `data_audit.json`, `history.json`, `validation.csv`.
-
-Точный список существующих файлов для пакета кода и весов сохранён в `submission_files.txt`. Базовые веса загружаются из Hugging Face по закреплённым ревизиям; они не входят в этот список. Для полностью автономного запуска потребуется заранее заполненный кэш базовых моделей. CSV проверки можно сдавать отдельно от большого пакета весов.
-
-Команды из корня проекта:
+Из корня клонированного репозитория:
 
 ```powershell
 python -m pip install -r requirements.txt
+python inference.py mode=download
 python inference.py
-python inference.py mode=validate input_path=data/test.csv output_path=answer.csv
 ```
 
-Исходный `test.csv` должен находиться в `data/`; другой путь задаётся через `input_path=...`. Для повторного обучения нужны также исходные `train.csv` и `val.csv` из предоставленных данных.
+Перед инференсом создайте каталог `data/` и положите туда исходный `test.csv`. Архивы весов автоматически распаковываются в нужные относительные пути внутри `outputs/`; их состав и SHA-256 указаны в `src/configs/weights.json`. Для первого инференса нужны интернет для базовых моделей Hugging Face и CUDA GPU с достаточной памятью.
 
-## Не включать в пакет
-
-Рабочие `.cache/`, `.deps/`, `__pycache__/`, `logs/`, исходный архив данных, остальные исследовательские веса, `outputs/refactor_backup/` и `outputs/research_source/`. Исходные данные передавать отдельно только при необходимости; не включать весь `outputs/` автоматически.
+В Git входят код, конфигурации, тесты, документация и финальный `answer.csv`. Рабочие `data/`, `outputs/`, `logs/`, `.cache/`, `.deps/`, архивы и `__pycache__/` исключены.

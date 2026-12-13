@@ -18,7 +18,7 @@
 
 Основной проблемой было предсказание цен в категории Services: её F1 заметно отставала от остальных категорий, а каждая категория имеет одинаковый вес в итоговой метрике. Qwen выбран финальным экспертом для Services, поскольку из моделей, которые мы попробовали после очистки данных, он показал лучшее качество на услугах: 0.8073 на локальной validation против 0.7843 у лучшего encoder и 0.7525 у RoBERTa. Поэтому в финальном решении Qwen обрабатывает услуги, а остальные категории — encoder-модели. На скрытой выборке F1 услуг составила 0.807 против 0.729 у ранее проверенной одиночной RoBERTa.
 
-Финальный `answer.csv` совпадает с `outputs/submissions/domain_experts.csv`: 3349 строк, SHA-256 `1909b24e062d20b7e9482d610207af145638ca98c82ec3e3160bf47efb7650e1`. Состав сдачи описан в [SUBMISSION.md](SUBMISSION.md); точный перечень — [submission_files.txt](submission_files.txt).
+Финальный `answer.csv` содержит 3349 строк, SHA-256 `1909b24e062d20b7e9482d610207af145638ca98c82ec3e3160bf47efb7650e1`. Обученные веса доступны отдельно в [GitHub Releases](https://github.com/prikokes/buyer_price_extraction/releases/tag/weights-v1); в Git не хранятся. Состав сдачи описан в [SUBMISSION.md](SUBMISSION.md).
 
 ## Архитектура
 
@@ -75,6 +75,8 @@ Encoder предсказывает начало и конец ответа; CLS 
 
 Услуги сложнее из-за количества, размеров, ставок, чужих цен и смены экономических ролей в выкупе. В чистом train только 560 положительных услуг, в validation — 47. У исходного Qwen 44 точных ответа, 16 лишних цен, один пропуск и две неверные цены. Дополнительные эпохи проблему не устранили. Разбор: [docs/services_analysis.md](docs/services_analysis.md).
 
+Пример ошибки, повлиявшей на выбор: в заказе торта число `120` в названии модели автомобиля было принято за предложенную цену, хотя правильный ответ — `NONE`. Это показало, что одного извлечения чисел недостаточно: нужно различать бюджет и посторонние упоминания. Поэтому проверили encoder для оценки кандидатов и Qwen с контекстом диалога. Encoder для кандидатов не улучшил Services; Qwen оказался лучшим из испробованных чистых вариантов, хотя ошибка с автомобилем сохранялась и у него.
+
 ![Кривые encoder по history.json](docs/encoder_training.png)
 
 ## Предварительные эксперименты до аудита
@@ -96,11 +98,18 @@ Encoder предсказывает начало и конец ответа; CLS 
 ## Запуск
 
 ```powershell
+git clone https://github.com/prikokes/buyer_price_extraction.git
+cd buyer_price_extraction
 python -m pip install -r requirements.txt
+python inference.py mode=download
 python inference.py
 python inference.py mode=validate input_path=data/test.csv output_path=answer.csv
 python -m unittest discover -s tests -v
 ```
+
+Перед запуском положите исходный `test.csv` в `data/` (создайте каталог, если его нет). Переписки и исходный архив данных не включены ни в репозиторий, ни в релиз весов. Для повторного обучения положите туда также исходные `train.csv` и `val.csv`.
+
+`mode=download` скачивает четыре архива обученных весов из Releases (около 3.1 ГиБ), проверяет SHA-256 и распаковывает их в `outputs/`. Состав и контрольные суммы записаны в `src/configs/weights.json`. Прерванное скачивание продолжается, уже установленные корректные файлы повторно не загружаются. Для первого инференса нужен интернет также для загрузки базовых моделей Hugging Face по закреплённым ревизиям. Нужна CUDA GPU; измерения получены на RTX 5080 с 16 ГБ VRAM.
 
 Инференс по умолчанию использует финальный `outputs/domain_router_qwen_reserve`. На входе `data/test.csv`, на выходе UTF-8 `answer.csv` с колонками `chat_id,target_price`. Для другого пути: `python inference.py input_path=data/new_test.csv output_path=new_answer.csv`. Для одиночного резерва: `python inference.py artifact=outputs/reserve/qwen3_2000 output_path=qwen_answer.csv`.
 
@@ -112,7 +121,7 @@ python -m unittest discover -s tests -v
 python train.py --config-name domain_router experts.Services=outputs/reserve/qwen3_2000 output_dir=outputs/domain_router_qwen_reserve
 ```
 
-Ревизии базовых моделей закреплены, версии окружения сохранены в `outputs/environment.json`. Для инференса нужны сохранённые артефакты и базовые модели Hugging Face; с полным кэшем доступен `HF_HUB_OFFLINE=1`. Автоматические проверки: 23 теста. Все логи пишутся в `logs/`.
+Ревизии базовых моделей закреплены. Эксперименты выполнялись на Python 3.13.5, PyTorch 2.12.0.dev20260408+cu128, Transformers 5.0.0, PEFT 0.22.0 и Hydra 1.3.2. С полным кэшем базовых моделей доступен `HF_HUB_OFFLINE=1`. Автоматические проверки: 27 тестов. Все логи пишутся в `logs/`.
 
 ## Стоимость инференса
 

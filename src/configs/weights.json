@@ -1,0 +1,119 @@
+{
+  "version": "weights-v1",
+  "base_url": "https://github.com/prikokes/buyer_price_extraction/releases/download/weights-v1",
+  "archives": [
+    {
+      "name": "goods.zip",
+      "size": 555540317,
+      "sha256": "66f2c4ca55845dccfe188c9c399934efa6fc9a6c9778437f4c25330ff67896d0",
+      "files": [
+        {
+          "path": "outputs/domains/Goods/best.pt",
+          "sha256": "67209781bcc5c6d2665bf661a49a8ca82fb5c6ab2f01c7b3decc30734c5dc5f7",
+          "size": 596113861
+        },
+        {
+          "path": "outputs/domains/Goods/tokenizer/tokenizer.json",
+          "sha256": "800503ebec2f79574056517d8645493316d408545c69a8460253fd1afe5d5f28",
+          "size": 4752930
+        },
+        {
+          "path": "outputs/domains/Goods/tokenizer/tokenizer_config.json",
+          "sha256": "7383fc155b1004eaf0dc8fe7c9abe8d88076d413d0755ef54bf973eaa2d2a2db",
+          "size": 581
+        }
+      ]
+    },
+    {
+      "name": "realty.zip",
+      "size": 1324490557,
+      "sha256": "3581932b64ae58eb2af7604ecaaf08eaf7924a31a00cd55a571483b311130502",
+      "files": [
+        {
+          "path": "outputs/domains/Realty/best.pt",
+          "sha256": "dbe61077d4315c29cde2d01ee5f68958c97f93187167a837a7d6002d96abfe89",
+          "size": 1421585792
+        },
+        {
+          "path": "outputs/domains/Realty/tokenizer/tokenizer.json",
+          "sha256": "6ae08ec948adf1f4dfd9c99be6a2807e17d5493571d46e6800dd7beb58e19df0",
+          "size": 5384452
+        },
+        {
+          "path": "outputs/domains/Realty/tokenizer/tokenizer_config.json",
+          "sha256": "43109c31cc6406a2960e0576a34ccd9f168363cbfc5f95fd29fc6118ffdf6734",
+          "size": 403
+        }
+      ]
+    },
+    {
+      "name": "transport.zip",
+      "size": 1324492320,
+      "sha256": "a7aa3c43f3eee2bd47dfd78677aa83487abb5d3f036c0673d1c3fc5545e41e2b",
+      "files": [
+        {
+          "path": "outputs/domains/Transport/best.pt",
+          "sha256": "34c2558b0688e6a10f0de5588156df3b58dc528d3142cdaa4f25f1057179caf4",
+          "size": 1421585792
+        },
+        {
+          "path": "outputs/domains/Transport/tokenizer/tokenizer.json",
+          "sha256": "6ae08ec948adf1f4dfd9c99be6a2807e17d5493571d46e6800dd7beb58e19df0",
+          "size": 5384452
+        },
+        {
+          "path": "outputs/domains/Transport/tokenizer/tokenizer_config.json",
+          "sha256": "43109c31cc6406a2960e0576a34ccd9f168363cbfc5f95fd29fc6118ffdf6734",
+          "size": 403
+        }
+      ]
+    },
+    {
+      "name": "qwen-services.zip",
+      "size": 125169251,
+      "sha256": "2f82fd01490ffbdc88cf9266c8dbacb7ada717f678e6abddc18b6f7660c3249f",
+      "files": [
+        {
+          "path": "outputs/reserve/qwen3_2000/config.yaml",
+          "sha256": "0c5260e4543b209ab8a5110464f1ec7dcb5a7c3eb78adbad56aac6be9cab5971",
+          "size": 1937
+        },
+        {
+          "path": "outputs/reserve/qwen3_2000/selection.json",
+          "sha256": "976e819eb5fd61be1fa8d5d933f3277c2029d7f2421bc68e96a122083a18811a",
+          "size": 371
+        },
+        {
+          "path": "outputs/reserve/qwen3_2000/adapter/adapter_config.json",
+          "sha256": "6efee4723ed8bece6d9a0226fc2b07325854fb6a3cd9b7c6ac65a2152f048216",
+          "size": 1296
+        },
+        {
+          "path": "outputs/reserve/qwen3_2000/adapter/adapter_model.safetensors",
+          "sha256": "243cb2524518fad88add313a5a0cf31e9ee4876e751ab6bd873e926f3a2f438e",
+          "size": 132187888
+        },
+        {
+          "path": "outputs/reserve/qwen3_2000/tokenizer/chat_template.jinja",
+          "sha256": "0ab115e84509e86db2bb05a63edf63778ae7fe624972cdfa982b1e59053d6710",
+          "size": 2690
+        },
+        {
+          "path": "outputs/reserve/qwen3_2000/tokenizer/tokenizer.json",
+          "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+          "size": 11422650
+        },
+        {
+          "path": "outputs/reserve/qwen3_2000/tokenizer/tokenizer_config.json",
+          "sha256": "e0e30261fea4349feaec81386aa93b66d0749f932057adf52fc61b957ee3aae0",
+          "size": 722
+        },
+        {
+          "path": "outputs/domain_router_qwen_reserve/router.json",
+          "sha256": "64d612b7d6463231342a600b3c4d3443703417deb9abf7c36b83fed404312065",
+          "size": 206
+        }
+      ]
+    }
+  ]
+}

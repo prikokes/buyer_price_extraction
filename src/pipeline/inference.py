@@ -153,6 +153,10 @@ def calibrate_artifact(cfg,frame):
 def run_inference(cfg):
     torch.set_num_threads(8)
     started = time.perf_counter()
+    if cfg.mode=="download":
+        from src.utils.artifacts import download_weights
+        download_weights(cfg.weights_manifest)
+        return
     if cfg.mode=="validate":
         print(validate_submission(cfg.input_path,cfg.output_path,cfg.report_path))
         return
@@ -169,6 +173,8 @@ def run_inference(cfg):
         calibrate_artifact(cfg,frame)
         return
     artifact=Path(cfg.artifact)
+    if not artifact.exists():
+        raise FileNotFoundError(f'Missing artifact: {artifact}. Run python inference.py mode=download first.')
     candidates,cuts=predict_artifact(artifact,frame,cfg.batch_size,cfg.decode_mode,cfg.max_length,cfg.confidence_mode)
     if cfg.candidates_path:
         save_json(cfg.candidates_path,candidates)

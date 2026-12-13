@@ -8,3 +8,4 @@ outputs/
 .deps/
 logs/
 *.log
+submission_files.txt
