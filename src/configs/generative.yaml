@@ -1,0 +1,56 @@
+seed: 42
+sampler_exponent: 0
+decode_mode: greedy
+model:
+  revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+  _target_: src.model.generative.generative_model
+  backbone: Qwen/Qwen2.5-3B-Instruct
+  adapter: null
+  train_adapter: true
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+train_path: data/train.csv
+val_path: data/val.csv
+output_dir: outputs/qwen_clean
+max_length: 768
+answer_window: 64
+max_new_tokens: 48
+batch_size: 4
+inference_batch_size: 8
+accumulation: 4
+epochs: 1
+learning_rate: 0.0001
+weight_decay: 0.01
+warmup_ratio: 0.05
+early_stopping_patience: 0
+save_every_batches: 1000
+eval_every_batches: 0
+limit_train: 0
+limit_val: 0
+prompt: Найди максимальную цену, которую покупатель сам предложил за товар или услугу,
+  назвал своим бюджетом или явно обозначил как приемлемую. Учитывай предложения даже
+  при отказе продавца. Для диапазона выбери верхнюю границу. Не учитывай цены только
+  от продавца, размеры скидки, доставку и доплату при обмене. Верни только точную
+  цитату цены из диалога с исходными пробелами, регистром, валютой и разрядностью.
+  Исключи слова «за», «до», «максимум», пробелы по краям и завершающий вопросительный
+  знак. Если покупатель подходящей цены не назвал, верни NONE. Не добавляй объяснений.
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job_logging:
+    handlers:
+      file:
+        filename: ${oc.env:PRICE_PIPELINE_LOG_DIR}/${oc.env:PRICE_PIPELINE_RUN_ID}.hydra.log
+        encoding: utf-8
+        mode: a
+mode: generative

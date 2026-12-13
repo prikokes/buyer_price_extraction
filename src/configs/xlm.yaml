@@ -1,0 +1,11 @@
+defaults:
+  - train
+  - _self_
+model:
+  revision: e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+  backbone: FacebookAI/xlm-roberta-base
+output_dir: outputs/xlm_clean
+batch_size: 10
+learning_rate: 0.00002
+epochs: 4
+sampler_exponent: 0.5

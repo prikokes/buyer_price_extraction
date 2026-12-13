@@ -1,0 +1,8 @@
+defaults:
+  - roberta
+  - _self_
+initial_checkpoint: outputs/roberta_clean_short/best.pt
+output_dir: outputs/roberta_clean_continue
+learning_rate: 0.000005
+warmup_ratio: 0.05
+epochs: 4

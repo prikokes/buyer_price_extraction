@@ -1,0 +1,10 @@
+__pycache__/
+.cache/
+data/
+*.zip
+outputs/
+.hydra/
+
+.deps/
+logs/
+*.log

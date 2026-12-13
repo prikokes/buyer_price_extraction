@@ -1,0 +1,39 @@
+defaults:
+  - train
+  - _self_
+vertical: Services
+initial_checkpoint: ${domain_settings.${vertical}.checkpoint}
+output_dir: outputs/domains/${vertical}
+epochs: 3
+learning_rate: 0.000002
+warmup_ratio: 0.05
+sampler_exponent: 0.0
+evaluate_initial: true
+early_stopping_patience: 2
+max_length: ${domain_settings.${vertical}.max_length}
+batch_size: ${domain_settings.${vertical}.batch_size}
+accumulation: ${domain_settings.${vertical}.accumulation}
+model:
+  backbone: ${domain_settings.${vertical}.backbone}
+  revision: ${domain_settings.${vertical}.revision}
+  attention_implementation: sdpa
+  reference_compile: ${domain_settings.${vertical}.reference_compile}
+domain_settings:
+  Goods: &modern
+    checkpoint: outputs/modernbert_natural/best.pt
+    backbone: deepvk/RuModernBERT-base
+    revision: 8aee6f818db9070b635a549580dc64dcfa03e39a
+    reference_compile: false
+    max_length: 1024
+    batch_size: 8
+    accumulation: 3
+  Services: *modern
+  Realty: &roberta
+    checkpoint: outputs/roberta_clean/best.pt
+    backbone: ai-forever/ruRoberta-large
+    revision: 5192d064ca6ac67c14c40e017ce41612e010f05f
+    reference_compile: null
+    max_length: 512
+    batch_size: 6
+    accumulation: 4
+  Transport: *roberta

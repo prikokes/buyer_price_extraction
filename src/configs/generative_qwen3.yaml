@@ -1,0 +1,19 @@
+defaults:
+  - generative
+  - _self_
+model:
+  revision: cdbee75f17c01a7cc42f958dc650907174af0554
+  backbone: Qwen/Qwen3-4B-Instruct-2507
+  rank: 16
+  alpha: 32
+learning_rate: 0.00005
+batch_size: 4
+accumulation: 4
+max_length: 1536
+eval_every_batches: 2000
+output_dir: outputs/qwen3_clean
+inference_batch_size: 4
+sampler_exponent: 0.0
+decontaminate: true
+decode_mode: forced
+confidence_mode: presence

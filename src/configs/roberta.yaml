@@ -1,0 +1,13 @@
+defaults:
+  - train
+  - _self_
+model:
+  revision: 5192d064ca6ac67c14c40e017ce41612e010f05f
+  backbone: ai-forever/ruRoberta-large
+output_dir: outputs/roberta_clean_short
+batch_size: 6
+accumulation: 4
+learning_rate: 0.000015
+epochs: 3
+sampler_exponent: 0.5
+save_epoch_checkpoints: false

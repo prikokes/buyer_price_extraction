@@ -1,0 +1,13 @@
+defaults:
+  - generative_qwen3
+  - _self_
+vertical: Services
+model:
+  adapter: outputs/reserve/qwen3_2000/adapter
+output_dir: outputs/qwen3_services
+evaluate_initial: true
+epochs: 1
+learning_rate: 0.00002
+eval_every_batches: 500
+save_every_batches: 500
+early_stopping_patience: 2

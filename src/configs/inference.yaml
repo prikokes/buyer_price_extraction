@@ -1,0 +1,21 @@
+mode: predict
+artifact: outputs/domain_router_qwen_reserve
+input_path: data/test.csv
+output_path: answer.csv
+batch_size: 16
+output_dir: null
+candidates_path: null
+report_path: outputs/submission_check.json
+decode_mode: null
+confidence_mode: null
+max_length: null
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job_logging:
+    handlers:
+      file:
+        filename: ${oc.env:PRICE_PIPELINE_LOG_DIR}/${oc.env:PRICE_PIPELINE_RUN_ID}.hydra.log
+        encoding: utf-8
+        mode: a

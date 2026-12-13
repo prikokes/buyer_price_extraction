@@ -1,0 +1,41 @@
+seed: 42
+save_epoch_checkpoints: false
+initial_checkpoint: null
+sampler_exponent: 0.5
+model:
+  revision: 5192d064ca6ac67c14c40e017ce41612e010f05f
+  _target_: src.model.SpanExtractor
+  backbone: ai-forever/ruRoberta-large
+train_path: data/train.csv
+val_path: data/val.csv
+output_dir: outputs/roberta_clean
+max_length: 512
+stride: 128
+batch_size: 6
+accumulation: 4
+epochs: 15
+learning_rate: 1.5e-05
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_answer_tokens: 24
+num_workers: 0
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job_logging:
+    handlers:
+      file:
+        filename: ${oc.env:PRICE_PIPELINE_LOG_DIR}/${oc.env:PRICE_PIPELINE_RUN_ID}.hydra.log
+        encoding: utf-8
+        mode: a
+mode: encoder
+vertical: null
+initial_epoch: 0
+evaluate_initial: false
+early_stopping_patience: 3
+min_delta: 0.0
+decontaminate: true
+test_path: data/test.csv
+clean_data_dir: data/clean
+overlap_threshold: 0.97

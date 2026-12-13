@@ -1,0 +1,10 @@
+defaults:
+  - train
+  - _self_
+mode: router
+output_dir: outputs/domain_router
+experts:
+  Goods: outputs/domains/Goods
+  Realty: outputs/domains/Realty
+  Services: outputs/domains/Services
+  Transport: outputs/domains/Transport

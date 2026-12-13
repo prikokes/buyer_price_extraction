@@ -1,0 +1,28 @@
+model:
+  _target_: src.model.candidate.CandidateRanker
+  c: 4
+  char_ngram:
+  - 2
+  - 5
+  word_ngram:
+  - 1
+  - 2
+  char_features: 180000
+  word_features: 100000
+  min_df: 3
+  word_min_df: 2
+  max_iter: 300
+train_path: data/train.csv
+val_path: data/val.csv
+output_dir: outputs/candidate_clean
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job_logging:
+    handlers:
+      file:
+        filename: ${oc.env:PRICE_PIPELINE_LOG_DIR}/${oc.env:PRICE_PIPELINE_RUN_ID}.hydra.log
+        encoding: utf-8
+        mode: a
+mode: candidate

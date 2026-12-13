@@ -1,0 +1,10 @@
+defaults:
+  - generative
+  - _self_
+model:
+  adapter: outputs/qwen_clean/adapter
+learning_rate: 0.00002
+epochs: 2
+output_dir: outputs/qwen_clean_continue
+eval_every_batches: 2000
+early_stopping_patience: 3

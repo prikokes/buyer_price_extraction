@@ -1,0 +1,17 @@
+defaults:
+  - train
+  - _self_
+model:
+  backbone: deepvk/RuModernBERT-base
+  revision: 8aee6f818db9070b635a549580dc64dcfa03e39a
+  attention_implementation: sdpa
+  reference_compile: false
+output_dir: outputs/modernbert_clean
+max_length: 1024
+stride: 128
+batch_size: 8
+accumulation: 3
+learning_rate: 0.00002
+warmup_ratio: 0.1
+epochs: 6
+early_stopping_patience: 3

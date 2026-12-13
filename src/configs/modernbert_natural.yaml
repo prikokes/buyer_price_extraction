@@ -1,0 +1,5 @@
+defaults:
+  - modernbert
+  - _self_
+sampler_exponent: 0.0
+output_dir: outputs/modernbert_natural

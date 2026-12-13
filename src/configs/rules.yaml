@@ -1,0 +1,5 @@
+defaults:
+- train
+- _self_
+mode: rules
+output_dir: outputs/baseline_clean

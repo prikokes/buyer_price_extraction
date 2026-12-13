@@ -1,0 +1,21 @@
+defaults:
+  - train
+  - _self_
+mode: offer
+model:
+  _target_: src.model.offers.OfferRanker
+  dropout: 0.1
+initial_checkpoint: outputs/roberta_clean_refined/best.pt
+output_dir: outputs/offer_ranker
+epochs: 2
+learning_rate: 0.000005
+head_learning_rate: 0.00005
+warmup_ratio: 0.1
+batch_size: 8
+accumulation: 3
+inference_batch_size: 16
+negative_limit: 4
+positive_weight: 2.0
+sampler_exponent: 0.5
+early_stopping_patience: 4
+eval_every_batches: 2000

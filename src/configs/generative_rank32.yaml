@@ -1,0 +1,10 @@
+defaults:
+  - generative
+  - _self_
+model:
+  rank: 32
+  alpha: 64
+learning_rate: 0.00005
+output_dir: outputs/qwen_rank32_clean
+max_length: 1536
+eval_every_batches: 2000
